@@ -1,101 +1,72 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
 package com.randomnoun.maven.doxia.module.html;
 
-/* Licensed to the Apache Software Foundation (ASF) under one */
+import javax.inject.Named;
+import javax.inject.Singleton;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStreamWriter;
 import java.io.Reader;
 import java.io.StringReader;
-import java.io.Writer;
+import java.nio.CharBuffer;
 
-import org.apache.maven.doxia.module.xhtml.XhtmlParser;
 import org.apache.maven.doxia.parser.ParseException;
-import org.apache.maven.doxia.parser.Parser;
+import org.apache.maven.doxia.parser.Xhtml5BaseParser;
 import org.apache.maven.doxia.sink.Sink;
-
-import org.ccil.cowan.tagsoup.HTMLSchema;
-import org.ccil.cowan.tagsoup.XMLWriter;
-import org.codehaus.plexus.component.annotations.Component;
-
-import org.xml.sax.InputSource;
-import org.xml.sax.SAXException;
-import org.xml.sax.XMLReader;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
 
 /**
-* Implementation of {@link org.apache.maven.doxia.parser.Parser} for HTML documents.
-* <p/>
-* Defers parsing to the tagsoup library.
-*
-* @author knoxg
-*/
-@Component( role = Parser.class, hint = "html" )
-public class HtmlParser
-   extends XhtmlParser
-{
+ * Parse an xhtml5 model and emit events into a Doxia Sink.
+ */
+@Singleton
+@Named("html")
+public class HtmlParser extends Xhtml5BaseParser {
 
-   /**
-    * The role hint for the {@link HtmlParser} Plexus component.
-    */
-   public static final String ROLE_HINT = "html";
+    /**
+     * {@inheritDoc}
+     */
+    protected void init() {
+        super.init();
+    }
 
-   /**
-    * {@inheritDoc}
-    */
-   @Override
-   public void parse( Reader source, Sink sink )
-       throws ParseException
-   {
-       try
-       {
-    	   InputStream is = new ReaderInputStream(source);
+    public void parse(Reader source, Sink sink, String reference) throws ParseException {
 
-    	   /* false parameter below = parse as XML */
-           String cleanHtml = getCleanXml(is, false); // let's just go straight to XML then 
-           super.parse( new StringReader( cleanHtml ), sink );
-       }
-       catch ( SAXException e )
-       {
-           throw new ParseException( "Failed reading HTML source document", e );
-       }
-   }
-   
-	/** Clean a HTML inputStream through the tagsoup filter. The returned string is guaranteed to be 
-	 * well-formed XML (and can therefore be used by other tools that expect valid XML). 
-	 * 
-	 * @param inputStream input XML stream
-	 * @param isHtml if true, uses the HTML schema, omits the XML declaration, and uses the html method
-	 * 
-	 * @throws SAXException if the tagsoup library could not parse the input string
-	 * @throws IllegalStateException if an error occurred reading from a string (should never occur)
-	 */ 
-	public static String getCleanXml(InputStream inputStream, boolean isHtml) throws SAXException {
-		try {
-			ByteArrayOutputStream baos = new ByteArrayOutputStream();
-			InputSource is = new InputSource();
-			is.setByteStream(inputStream); // could use raw inputstream here later
+        try {
+            StringBuilder sb = new StringBuilder();
+            CharBuffer buffer = CharBuffer.allocate(1024);
+            while (source.read(buffer) != -1) {
+                buffer.flip();
+                sb.append(buffer);
+                buffer.clear();
+            }
+            Document doc = Jsoup.parse(sb.toString());
+            doc.outputSettings()
+                    .syntax(Document.OutputSettings.Syntax.xml) // Use XML syntax (self-closing tags)
+                    // .escapeMode(Entities.EscapeMode.xhtml)      // Convert entities like &nbsp; to &#xa0;
+                    .prettyPrint(false)
+                    .charset("UTF-8");
+            String cleanHtml = doc.html();
+            super.parse(new StringReader(cleanHtml), sink, reference);
 
-			XMLReader xmlReader = new org.ccil.cowan.tagsoup.Parser();
-			Writer w = new OutputStreamWriter(baos);
-			XMLWriter tagsoupXMLWriter = new XMLWriter(w);
-			tagsoupXMLWriter.setOutputProperty(XMLWriter.OMIT_XML_DECLARATION, "yes");
-			if (isHtml) {
-				HTMLSchema theSchema = new HTMLSchema();
-				xmlReader.setProperty(org.ccil.cowan.tagsoup.Parser.schemaProperty, theSchema);
-	
-				tagsoupXMLWriter.setOutputProperty(XMLWriter.METHOD, "html");
-				tagsoupXMLWriter.setPrefix(theSchema.getURI(), "");
-			}
-			
-			xmlReader.setContentHandler(tagsoupXMLWriter);
-			xmlReader.parse(is);
-			return baos.toString();
-		} catch (IOException ioe) {
-			throw (IllegalStateException) new IllegalStateException("IO Exception reading from string").initCause(ioe);		
-		}
-	}
-
+        } catch (IOException e) {
+            throw new ParseException("Failed reading HTML source document", e);
+        }
+    }
 }
-

@@ -1,5 +1,3 @@
-package com.randomnoun.maven.doxia.module.html;
-
 /*
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -18,37 +16,30 @@ package com.randomnoun.maven.doxia.module.html;
  * specific language governing permissions and limitations
  * under the License.
  */
+package com.randomnoun.maven.doxia.module.html;
 
-import org.apache.maven.doxia.module.site.AbstractSiteModule;
-import org.apache.maven.doxia.module.site.SiteModule;
-import org.codehaus.plexus.component.annotations.Component;
+import javax.inject.Named;
+import javax.inject.Singleton;
+
+import org.apache.maven.doxia.parser.module.AbstractParserModule;
 
 /**
- * {@link org.apache.maven.doxia.module.site.SiteModule} for HTML.
+ * {@link org.apache.maven.doxia.parser.module.ParserModule} for HTML.
  *
- * @author knoxg
+ * @since 1.6
  */
-@Component( role = SiteModule.class, hint = "html" )
-public class HtmlSiteModule
-    extends AbstractSiteModule
-{
-
-    /**
-     * The source directory for HTML files.
-     */
-    public static final String SOURCE_DIRECTORY = "html";
-
+@Singleton
+@Named("html")
+public class HtmlParserModule extends AbstractParserModule {
     /**
      * The extension for HTML files.
      */
     public static final String FILE_EXTENSION = "html";
 
     /**
-     * Build a new instance of {@link HtmlSiteModule}.
+     * Build a new instance of {@link HtmlParserModule}.
      */
-    public HtmlSiteModule()
-    {
-        super( SOURCE_DIRECTORY, FILE_EXTENSION, HtmlParser.ROLE_HINT );
+    public HtmlParserModule() {
+        super("html", "html", new String[] {FILE_EXTENSION});
     }
 }
-

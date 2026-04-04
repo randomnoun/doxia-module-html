@@ -1,31 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	
-	<groupId>com.randomnoun.maven.doxia</groupId>
-	<artifactId>doxia-module-html</artifactId>
-	<version>1.1.5-SNAPSHOT</version>
-    <packaging>jar</packaging>
+  <modelVersion>4.0.0</modelVersion>
 
-    <description>Doxia module to parse (badly-formed) HTML files as part of maven site documentation</description>
-    <url>http://code.randomnoun.com/doxia-module-html/index.html</url>
-    <name>Doxia HTML module</name>
-    <inceptionYear>2013</inceptionYear>
+  <parent>
+    <groupId>org.apache.maven.doxia</groupId>
+    <artifactId>doxia-modules</artifactId>
+    <version>2.1.0</version>
+  </parent>
 
-	<parent>
-		<groupId>org.apache.maven.doxia</groupId>
-		<artifactId>doxia-modules</artifactId>
-		<version>1.4</version>
-	</parent>
+  <groupId>com.randomnoun.maven.doxia</groupId>
+  <artifactId>doxia-module-html</artifactId>
+  <version>2.0.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <name>Doxia HTML module</name>
 
-	<dependencies>
+  <description>Doxia module to parse (badly-formed) HTML files as part of maven site documentation</description>
+  <url>https://github.com/randomnoun/doxia-module-html</url>
+  <inceptionYear>2013</inceptionYear>
+  <organization>
+    <name>randomnoun</name>
+    <url>http://www.randomnoun.com</url>
+  </organization>
+  <licenses>
+    <license>
+      <name>Simplified BSD License</name>
+      <url>http://www.randomnoun.com/licences/bsd-simplified.txt</url>
+      <distribution>repo</distribution>
+      <comments>Simplified BSD License (BSD 2-clause license).</comments>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>knoxg</id>
+      <name>Greg Knox</name>
+      <email>knoxg@randomnoun.com</email>
+      <organization>randomnoun</organization>
+      <organizationUrl>http://www.randomnoun.com</organizationUrl>
+      <roles>
+        <role>Software Gazelle</role>
+      </roles>
+      <timezone>+10</timezone>
+      <properties>
+        <picUrl>http://www.gravatar.com/avatar/10b6f00fa8d70d6f4e042558a9433086.jpg?s=32</picUrl>
+      </properties>
+    </developer>
+  </developers>
 
-		<dependency>
-			<groupId>org.ccil.cowan.tagsoup</groupId>
-			<artifactId>tagsoup</artifactId>
-			<version>1.2</version>
-		</dependency>
+  <scm>
+    <connection>scm:git:http://gitlab.dev.randomnoun/randomnoun/doxia-module-html.git</connection>
+    <developerConnection>scm:git:http://gitlab.dev.randomnoun/randomnoun/doxia-module-html.git</developerConnection>
+    <tag>doxia-module-html-1.1.1</tag>
+    <url>http://gitlab.dev.randomnoun/randomnoun/doxia-module-html</url>
+  </scm>
 
-		<!-- for ReaderInputStream
+  <distributionManagement>
+    <repository>
+      <id>releases</id>
+      <name>randomnoun releases</name>
+      <url>http://nexus2.dev.randomnoun/nexus/content/repositories/releases/</url>
+    </repository>
+    <snapshotRepository>
+      <uniqueVersion>false</uniqueVersion>
+      <id>snapshots</id>
+      <name>randomnoun snapshots</name>
+      <url>http://nexus2.dev.randomnoun/nexus/content/repositories/snapshots/</url>
+    </snapshotRepository>
+    <site>
+      <id>gh-pages</id>
+      <name>doxia-module-html Website</name>
+      <url>git:http://gitlab.dev.randomnoun/randomnoun/doxia-module-html.git?gh-pages#</url>
+    </site>
+  </distributionManagement>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!-- these dependencyManagement elements are all necessary because a bunch 
+		of doxia pom.xml's contain "${project.version}" in their dependency elements 
+		(which will be the version of /this/ project, not the project that it was 
+		built against). 
+		
+		See http://svn.apache.org/viewvc/maven/doxia/doxia/tags/doxia-1.4/pom.xml?revision=1471166&view=markup
+    -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.apache.maven.doxia</groupId>
+        <artifactId>doxia-sink-api</artifactId>
+        <version>2.1.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven.doxia</groupId>
+        <artifactId>doxia-core</artifactId>
+        <version>2.1.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven.doxia</groupId>
+        <artifactId>doxia-core</artifactId>
+        <version>2.1.0</version>
+        <type>test-jar</type>
+        <scope>test</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+
+    <dependency>
+      <groupId>org.jsoup</groupId>
+      <artifactId>jsoup</artifactId>
+      <version>1.22.1</version>
+      <scope>compile</scope>
+    </dependency>
+
+    <!-- for ReaderInputStream
 		(is now just copied into com.randomnoun.maven.doxia.module.html package directly) 
 		<dependency>
 			<groupId>commons-io</groupId>
@@ -34,334 +123,249 @@
 		</dependency>
 		-->
 
-		<dependency>
-			<groupId>org.apache.maven.doxia</groupId>
-			<artifactId>doxia-module-xhtml</artifactId>
-			<version>1.4</version>
-		</dependency>
-		<dependency>
-			<groupId>org.codehaus.plexus</groupId>
-			<artifactId>plexus-utils</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.apache.maven.doxia</groupId>
-			<artifactId>doxia-core</artifactId>
-			<version>1.4</version>
-			<type>test-jar</type>
-			<scope>test</scope>
-		</dependency>
+    <dependency>
+      <groupId>org.apache.maven.doxia</groupId>
+      <artifactId>doxia-module-xhtml5</artifactId>
+      <version>2.1.0</version>
+    </dependency>
 
+    <dependency>
+      <groupId>org.apache.maven.doxia</groupId>
+      <artifactId>doxia-core</artifactId>
+      <version>2.1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven.doxia</groupId>
+      <artifactId>doxia-sink-api</artifactId>
+      <version>2.1.0</version>
+    </dependency>
 
-	</dependencies>
+    <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-utils</artifactId>
+    </dependency>
 
-	  	<scm>
-			<connection>scm:git:http://gitlab.dev.randomnoun/randomnoun/doxia-module-html.git</connection>
-			<developerConnection>scm:git:http://gitlab.dev.randomnoun/randomnoun/doxia-module-html.git</developerConnection>
-			<url>http://gitlab.dev.randomnoun/randomnoun/doxia-module-html</url>
-	  	  <tag>doxia-module-html-1.1.1</tag>
-	  </scm>
-    <ciManagement>
-        <system>Bamboo</system>
-        <url>http://bamboo.dev.randomnoun/browse/RANDOMNOUN-DOXIAMODULEHTML</url>
-    </ciManagement>
-    <licenses>
-        <license>
-            <name>Simplified BSD License</name>
-            <url>http://www.randomnoun.com/licences/bsd-simplified.txt</url>
-            <distribution>repo</distribution>
-            <comments>Simplified BSD License (BSD 2-clause license).</comments>
-        </license>
-    </licenses>    
-    <mailingLists>
-        <mailingList>
-            <name>doxia-module-html Mailing List</name>
-            <subscribe>doxia-module-html-subscribe@lists.randomnoun.com</subscribe>
-            <unsubscribe>doxia-module-html-unsubscribe@lists.randomnoun.com</unsubscribe>
-            <post>doxia-module-html@lists.randomnoun.com</post>
-            <archive>http://lists.randomnoun.com/pipermail/doxia-module-html/</archive>
-        </mailingList>
-    </mailingLists>
-    <organization>
-	    <name>randomnoun</name>
-	    <url>http://www.randomnoun.com</url>
-    </organization>
-    <developers>
-        <developer>
-            <id>knoxg</id>
-            <name>Greg Knox</name>
-            <email>knoxg@randomnoun.com</email>
-            <organization>randomnoun</organization>
-            <organizationUrl>http://www.randomnoun.com</organizationUrl>
-            <roles>
-                <role>Software Gazelle</role>
-            </roles>
-            <timezone>+10</timezone>
-            <properties>
-                <picUrl>http://www.gravatar.com/avatar/10b6f00fa8d70d6f4e042558a9433086.jpg?s=32</picUrl>
-            </properties>
-        </developer>
-    </developers>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <version>5.14.3</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-params</artifactId>
+      <version>5.14.3</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-testing</artifactId>
+      <version>1.4.0</version>
+      <!-- or 1.1.0 depending on your Doxia version -->
+      <scope>test</scope>
+    </dependency>
 
-	<build>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <version>2.3.2</version>
-                    <configuration>
-                        <source>1.6</source>
-                        <target>1.6</target>
-                        <encoding>UTF-8</encoding>
-                    </configuration>
-                </plugin>
-				
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-site-plugin</artifactId>
-                    <version>3.3</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>lt.velykis.maven.skins</groupId>
-                            <artifactId>reflow-velocity-tools</artifactId>
-                            <version>1.0.0</version>
-                        </dependency>
-                        <!-- Reflow skin requires Velocity >= 1.7 -->
-                        <dependency>
-                            <groupId>org.apache.velocity</groupId>
-                            <artifactId>velocity</artifactId>
-                            <version>1.7</version>
-                        </dependency>
-				        <dependency>
-				            <groupId>org.apache.maven.doxia</groupId>
-				            <artifactId>doxia-module-xhtml</artifactId>
-				            <version>1.4</version>
-				        </dependency>
-                    </dependencies>
-                </plugin>
-                
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-javadoc-plugin</artifactId>
-					<version>3.2.0</version>
-					<!-- 
-					  this configuration is used during the javadoc:jar goal during the release
-					  configuration for the reports is in the <reporting> section  
-					-->
-					<configuration>
-						<source>1.6</source>
-	                	<additionalparam>-Xdoclint:none</additionalparam>
-	                	<failOnError>false</failOnError>
-						<javadocDirectory>${project.basedir}/src/main/javadoc</javadocDirectory>
-						<docfilessubdirs>true</docfilessubdirs>
-						<author>true</author>
-						<linksource>true</linksource>
-					</configuration>
-				</plugin>
-                
+  </dependencies>
 
-				<!-- override from doxia parent -->                
-                <plugin>
-		          <artifactId>maven-release-plugin</artifactId>
-		          <version>2.5.3</version>
-		        </plugin>
-				
-			</plugins>
-		</pluginManagement>
-	</build>
+  <build>
 
-	<!-- these dependencyManagement elements are all necessary because a bunch 
-		of doxia pom.xml's contain "${project.version}" in their dependency elements 
-		(which will be the version of /this/ project, not the project that it was 
-		built against). 
-		
-		See http://svn.apache.org/viewvc/maven/doxia/doxia/tags/doxia-1.4/pom.xml?revision=1471166&view=markup
-    -->
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>org.apache.maven.doxia</groupId>
-				<artifactId>doxia-sink-api</artifactId>
-				<version>1.4</version>
-			</dependency>
-			<dependency>
-				<groupId>org.apache.maven.doxia</groupId>
-				<artifactId>doxia-logging-api</artifactId>
-				<version>1.4</version>
-			</dependency>
-			<dependency>
-				<groupId>org.apache.maven.doxia</groupId>
-				<artifactId>doxia-core</artifactId>
-				<version>1.4</version>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.15.0</version>
+          <configuration>
+            <source>25</source>
+            <target>25</target>
+            <encoding>UTF-8</encoding>
+          </configuration>
+        </plugin>
 
-   <!-- 
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <version>3.12.0</version>
+          <!-- 
+          this configuration is used during the javadoc:jar goal during the release
+          configuration for the reports is in the <reporting> section  
+        -->
+          <configuration>
+            <additionalparam>-Xdoclint:none</additionalparam>
+            <failOnError>false</failOnError>
+            <javadocDirectory>${project.basedir}/src/main/javadoc</javadocDirectory>
+            <docfilessubdirs>true</docfilessubdirs>
+            <author>true</author>
+            <linksource>true</linksource>
+          </configuration>
+        </plugin>
+
+        <!-- override from doxia parent -->
+        <plugin>
+          <artifactId>maven-release-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.rat</groupId>
+        <artifactId>apache-rat-plugin</artifactId>
+        <version>0.16.1</version>
+        <configuration>
+          <excludes>
+            <exclude>README.md</exclude>
+            <exclude>src/main/resources/.empty</exclude>
+            <exclude>src/main/java/**/package.html</exclude>
+            <exclude>src/main/javadoc/overview.html</exclude>
+            <exclude>src/site/resources/css/site.css</exclude>
+            <exclude>src/site/site.xml</exclude>
+            <exclude>src/site/xhtml/**</exclude>
+          </excludes>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+
+  </build>
+
+  <reporting>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-project-info-reports-plugin</artifactId>
+        <version>2.9</version>
+        <configuration>
+          <webAccessUrl>https://github.com/randomnoun/doxia-module-html</webAccessUrl>
+          <anonymousConnection>scm:git:ssh://git@github.com:randomnoun/doxia-module-html.git</anonymousConnection>
+          <developerConnection>scm:git:ssh://git@github.com:randomnoun/doxia-module-html.git</developerConnection>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.12.0</version>
+        <!-- 
+                  this configuration is used during the site:site goal during the release
+                  configuration for the javadoc artifact is in the <pluginManagement> section  
+                -->
+        <configuration>
+          <source>25</source>
+          <failOnError>false</failOnError>
+          <stylesheetfile>${project.basedir}/src/main/javadoc/stylesheet.css</stylesheetfile>
+          <javadocDirectory>${project.basedir}/src/main/javadoc</javadocDirectory>
+          <docfilessubdirs>true</docfilessubdirs>
+          <author>true</author>
+          <linksource>true</linksource>
+        </configuration>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>javadoc</report>
+              <report>test-javadoc</report>
+            </reports>
+          </reportSet>
+        </reportSets>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-report-plugin</artifactId>
+        <version>3.5.5</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jxr-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+          <linkJavadoc>true</linkJavadoc>
+          <javadocDir>target/site/apidocs</javadocDir>
+        </configuration>
+      </plugin>
+
+    </plugins>
+  </reporting>
+
+  <!-- 
      The performRelease profile is automatically included when performing releases.
      -->
-    <profiles>
-        <profile>
-            <id>release-sign-artifacts</id>
-            <activation>
-                <property>
-                    <name>performRelease</name>
-                    <value>true</value>
-                </property>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-gpg-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>sign-artifacts</id>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>sign</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        
-	    <profile>
-			  <id>only-eclipse</id>
-			  <activation>
-			    <property>
-			      <name>m2e.version</name>
-			    </property>
-			  </activation>
-			  <build>
-				<!-- move m2e pluginManagement to settings.xml ? -->        
-				<pluginManagement>
-					<plugins>
-						<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-						<plugin>
-							<groupId>org.eclipse.m2e</groupId>
-							<artifactId>lifecycle-mapping</artifactId>
-							<version>1.0.0</version>
-							<configuration>
-								<lifecycleMappingMetadata>
-									<pluginExecutions>
-										<pluginExecution>
-											<pluginExecutionFilter>
-												<groupId>
-													org.codehaus.plexus
-												</groupId>
-												<artifactId>
-													plexus-component-metadata
-												</artifactId>
-												<versionRange>
-													[1.5.5,)
-												</versionRange>
-												<goals>
-													<goal>generate-metadata</goal>
-												</goals>
-											</pluginExecutionFilter>
-											<action>
-												<ignore />
-											</action>
-										</pluginExecution>
-									</pluginExecutions>
-								</lifecycleMappingMetadata>
-							</configuration>
-						</plugin>
-					</plugins>
-				</pluginManagement>
-			</build>
-		</profile>
-	</profiles>
-        
-    
-
-
-    <reporting>
+  <profiles>
+    <profile>
+      <id>release-sign-artifacts</id>
+      <activation>
+        <property>
+          <name>performRelease</name>
+          <value>true</value>
+        </property>
+      </activation>
+      <build>
         <plugins>
-        	<plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-project-info-reports-plugin</artifactId>
-                <version>2.9</version>
-                <configuration>
-		          <webAccessUrl>https://github.com/randomnoun/doxia-module-html</webAccessUrl>
-		          <anonymousConnection>scm:git:ssh://git@github.com:randomnoun/doxia-module-html.git</anonymousConnection>
-		          <developerConnection>scm:git:ssh://git@github.com:randomnoun/doxia-module-html.git</developerConnection>
-		        </configuration>
-            </plugin>
-            
-            <plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-javadoc-plugin</artifactId>
-				<version>3.2.0</version>
-				<!-- 
-				  this configuration is used during the site:site goal during the release
-				  configuration for the javadoc artifact is in the <pluginManagement> section  
-				-->
-				<configuration>
-					<source>1.6</source>
-                	<additionalparam>-Xdoclint:none</additionalparam>
-                	<failOnError>false</failOnError>
-					<javadocDirectory>${project.basedir}/src/main/javadoc</javadocDirectory>
-					<docfilessubdirs>true</docfilessubdirs>
-					<author>true</author>
-					<linksource>true</linksource>
-				</configuration>
-				<reportSets>
-					<reportSet>
-						<reports>
-							<report>javadoc</report>
-							<report>test-javadoc</report>
-						</reports>
-					</reportSet>
-				</reportSets>
-			</plugin>
-
-            <plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-report-plugin</artifactId>
-				<version>2.19.1</version>
-				<configuration>
-					<argLine>-Dnashorn.args="--no-deprecation-warning"</argLine>
-				</configuration>
-			</plugin>
-
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-jxr-plugin</artifactId>
-				<version>2.5</version>
-				<configuration>
-					<linkJavadoc>true</linkJavadoc>
-					<javadocDir>target/site/apidocs</javadocDir> 
-				</configuration>
-			</plugin>
-
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+                <phase>verify</phase>
+              </execution>
+            </executions>
+          </plugin>
         </plugins>
-    </reporting>
+      </build>
+    </profile>
 
-
-	<distributionManagement>
-	    <repository>
-	        <id>releases</id>
-	        <name>randomnoun releases</name>
-	        <url>http://nexus2.dev.randomnoun/nexus/content/repositories/releases/</url>
-	    </repository>
-	    <snapshotRepository>
-	        <id>snapshots</id>
-	        <name>randomnoun snapshots</name>
-	        <url>http://nexus2.dev.randomnoun/nexus/content/repositories/snapshots/</url>
-	        <uniqueVersion>false</uniqueVersion>
-	    </snapshotRepository>
-	    <site>
-        	<id>gh-pages</id>
-        	<name>doxia-module-html Website</name>
-	        <url>git:http://gitlab.dev.randomnoun/randomnoun/doxia-module-html.git?gh-pages#</url>
-    	</site>
-	</distributionManagement>
-
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	</properties>
+    <profile>
+      <id>only-eclipse</id>
+      <activation>
+        <property>
+          <name>m2e.version</name>
+        </property>
+      </activation>
+      <build>
+        <!-- move m2e pluginManagement to settings.xml ? -->
+        <pluginManagement>
+          <plugins>
+            <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+            <plugin>
+              <groupId>org.eclipse.m2e</groupId>
+              <artifactId>lifecycle-mapping</artifactId>
+              <version>1.0.0</version>
+              <configuration>
+                <lifecycleMappingMetadata>
+                  <pluginExecutions>
+                    <pluginExecution>
+                      <pluginExecutionFilter>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-component-metadata</artifactId>
+                        <versionRange>[1.5.5,)</versionRange>
+                        <goals>
+                          <goal>generate-metadata</goal>
+                        </goals>
+                      </pluginExecutionFilter>
+                      <action>
+                        <ignore />
+                      </action>
+                    </pluginExecution>
+                  </pluginExecutions>
+                </lifecycleMappingMetadata>
+              </configuration>
+            </plugin>
+          </plugins>
+        </pluginManagement>
+      </build>
+    </profile>
+  </profiles>
 </project>
