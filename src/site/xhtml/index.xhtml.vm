@@ -29,13 +29,13 @@ a dependency of the standard <code>org.apache.maven.plugins:maven-site-plugin</c
           ...
           &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
           &lt;artifactId&gt;maven-site-plugin&lt;/artifactId&gt;
-          &lt;version&gt;3.2&lt;/version&gt;
+          &lt;version&gt;3.21.0&lt;/version&gt;
           &lt;dependencies&gt;
             ...
             &lt;dependency&gt;
               &lt;groupId&gt;com.randomnoun.maven.doxia&lt;/groupId&gt;
               &lt;artifactId&gt;doxia-module-html&lt;/artifactId&gt;
-              &lt;version&gt;1.0.0&lt;/version&gt;
+              &lt;version&gt;2.0.0&lt;/version&gt;
             &lt;/dependency&gt;
             ...
           &lt;/dependencies&gt;
