@@ -206,6 +206,27 @@
           <version>3.3.1</version>
         </plugin>
 
+        <!-- creates the github release; run by the D-github-publish job in gitlab CI ( mvn github-release:github-release ) -->
+        <plugin>
+          <groupId>com.ragedunicorn.tools.maven</groupId>
+          <artifactId>github-release-maven-plugin</artifactId>
+          <version>1.0.7</version>
+          <executions>
+            <execution>
+              <id>default-cli</id>
+              <configuration>
+                <owner>randomnoun</owner>
+                <repository>${project.artifactId}</repository>
+                <server>github-release-token</server>
+                <tagName>v${project.version}</tagName>
+                <name>v${project.version}</name>
+                <targetCommitish>master</targetCommitish>
+                <releaseNotes>src/site/release-notes.md</releaseNotes>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+
       </plugins>
     </pluginManagement>
     <plugins>
