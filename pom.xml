@@ -216,6 +216,9 @@
         <configuration>
           <excludes>
             <exclude>README.md</exclude>
+            <!-- gitlab CI: the yaml, and the maven repository that the build keeps in the project directory -->
+            <exclude>.gitlab-ci.yml</exclude>
+            <exclude>.m2/**</exclude>
             <exclude>src/main/resources/.empty</exclude>
             <exclude>src/main/java/**/package.html</exclude>
             <exclude>src/main/javadoc/overview.html</exclude>
