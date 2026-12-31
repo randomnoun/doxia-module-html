@@ -1,0 +1,6 @@
+# GitLab CI for doxia-module-html
+
+include:
+  - project: 'randomnoun/randomnoun-gitlab-ci-template'
+    ref: main
+    file: '/java/.gitlab-ci-template.yml'
